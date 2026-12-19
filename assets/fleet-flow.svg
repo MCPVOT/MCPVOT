@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="352" viewBox="0 0 900 352" role="img" aria-labelledby="t d">
+<title id="t">How a task moves through the fleet</title>
+<desc id="d">Five stages: intake, plan, parallel sub-agents, gate, ship. A packet walks them in order; the gate is where a self-report stops counting.</desc>
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#0e1b16"/></pattern>
+  <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00e5ff"/></marker>
+  <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00ff88"/></marker>
+  <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffbd2e"/></marker>
+</defs>
+<style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+    .edge { fill: none; }
+    .edgef { stroke-dasharray: 5 7; }
+    @keyframes dash { to { stroke-dashoffset: -12; } }
+    @keyframes pulse { 0% { opacity: 0; } 3% { opacity: .95; } 15% { opacity: 0; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .edgef { animation: dash 1.1s linear infinite; }
+      .pl { animation: pulse 10.0s linear infinite; }
+    }
+    @media (prefers-reduced-motion: reduce) { .pk { display: none; } }
+</style>
+<rect width="900" height="352" fill="#0d1117"/>
+<rect width="900" height="352" fill="url(#grid)" opacity=".55"/>
+<text x="16.0" y="30.0" font-size="15" fill="#e8f4f8" font-weight="700">How a task moves through the fleet</text>
+<text x="884.0" y="30.0" font-size="10" fill="#8b949e" text-anchor="end">five stages · nothing counts until it is verified</text>
+<line x1="16.0" y1="44.0" x2="884.0" y2="44.0" stroke="#21262d" stroke-width="1.0"/>
+<rect x="12.0" y="62.0" width="148.0" height="150.0" rx="10" fill="#161b22" stroke="#21262d" stroke-width="1.0"/>
+<path d="M22.0 62.0 H150.0" stroke="#00e5ff" stroke-width="1.6" opacity=".8"/>
+<text x="23.0" y="85.0" font-size="9.8" fill="#00e5ff" font-weight="700" letter-spacing="0.8">01 · INTAKE</text>
+<text x="23.0" y="107.0" font-size="8.4" fill="#d5e2ea">operator message</text>
+<text x="23.0" y="123.5" font-size="8.4" fill="#d5e2ea">one Hermes seat</text>
+<text x="23.0" y="140.0" font-size="8.4" fill="#d5e2ea">desktop · Telegram</text>
+<text x="23.0" y="156.5" font-size="8.4" fill="#d5e2ea">Discord · Slack</text>
+<rect class="pl" x="12.0" y="62.0" width="148.0" height="150.0" rx="10" fill="none" stroke="#00e5ff" stroke-width="1.4" opacity="0" style="animation-delay:0.00s"/>
+<rect x="194.0" y="62.0" width="148.0" height="150.0" rx="10" fill="#161b22" stroke="#21262d" stroke-width="1.0"/>
+<path d="M204.0 62.0 H332.0" stroke="#00e5ff" stroke-width="1.6" opacity=".8"/>
+<text x="205.0" y="85.0" font-size="9.8" fill="#00e5ff" font-weight="700" letter-spacing="0.8">02 · PLAN</text>
+<text x="205.0" y="107.0" font-size="8.4" fill="#d5e2ea">read memory + skills</text>
+<text x="205.0" y="123.5" font-size="8.4" fill="#d5e2ea">write the plan</text>
+<text x="205.0" y="140.0" font-size="8.4" fill="#d5e2ea">pick the lane</text>
+<text x="205.0" y="156.5" font-size="8.4" fill="#d5e2ea">plan before code</text>
+<rect class="pl" x="194.0" y="62.0" width="148.0" height="150.0" rx="10" fill="none" stroke="#00e5ff" stroke-width="1.4" opacity="0" style="animation-delay:2.00s"/>
+<rect x="376.0" y="62.0" width="148.0" height="150.0" rx="10" fill="#161b22" stroke="#21262d" stroke-width="1.0"/>
+<path d="M386.0 62.0 H514.0" stroke="#00e5ff" stroke-width="1.6" opacity=".8"/>
+<text x="387.0" y="85.0" font-size="9.8" fill="#00e5ff" font-weight="700" letter-spacing="0.8">03 · PARALLEL</text>
+<text x="387.0" y="107.0" font-size="8.4" fill="#d5e2ea">sub-agents, one</text>
+<text x="387.0" y="123.5" font-size="8.4" fill="#d5e2ea">task per agent</text>
+<text x="387.0" y="140.0" font-size="8.4" fill="#d5e2ea">isolated workspaces</text>
+<text x="387.0" y="156.5" font-size="8.4" fill="#d5e2ea">Cline · OpenCode</text>
+<rect class="pl" x="376.0" y="62.0" width="148.0" height="150.0" rx="10" fill="none" stroke="#00e5ff" stroke-width="1.4" opacity="0" style="animation-delay:4.50s"/>
+<rect x="558.0" y="62.0" width="148.0" height="150.0" rx="10" fill="#161b22" stroke="#21262d" stroke-width="1.0"/>
+<path d="M568.0 62.0 H696.0" stroke="#ffbd2e" stroke-width="1.6" opacity=".8"/>
+<text x="569.0" y="85.0" font-size="9.8" fill="#ffbd2e" font-weight="700" letter-spacing="0.8">04 · GATE</text>
+<text x="569.0" y="107.0" font-size="8.4" fill="#d5e2ea">lint → typecheck</text>
+<text x="569.0" y="123.5" font-size="8.4" fill="#d5e2ea">→ tests → build</text>
+<text x="569.0" y="140.0" font-size="8.4" fill="#d5e2ea">live check after push</text>
+<text x="569.0" y="156.5" font-size="8.4" fill="#d5e2ea">no self-report trusted</text>
+<rect class="pl" x="558.0" y="62.0" width="148.0" height="150.0" rx="10" fill="none" stroke="#ffbd2e" stroke-width="1.4" opacity="0" style="animation-delay:7.00s"/>
+<rect x="740.0" y="62.0" width="148.0" height="150.0" rx="10" fill="#161b22" stroke="#21262d" stroke-width="1.0"/>
+<path d="M750.0 62.0 H878.0" stroke="#00ff88" stroke-width="1.6" opacity=".8"/>
+<text x="751.0" y="85.0" font-size="9.8" fill="#00ff88" font-weight="700" letter-spacing="0.8">05 · SHIP</text>
+<text x="751.0" y="107.0" font-size="8.4" fill="#d5e2ea">commit as MCPVOT</text>
+<text x="751.0" y="123.5" font-size="8.4" fill="#d5e2ea">docs updated</text>
+<text x="751.0" y="140.0" font-size="8.4" fill="#d5e2ea">skill + memory line</text>
+<text x="751.0" y="156.5" font-size="8.4" fill="#d5e2ea">next plan starts</text>
+<text x="751.0" y="173.0" font-size="8.4" fill="#d5e2ea">from what was proven</text>
+<rect class="pl" x="740.0" y="62.0" width="148.0" height="150.0" rx="10" fill="none" stroke="#00ff88" stroke-width="1.4" opacity="0" style="animation-delay:9.50s"/>
+<path id="f-e0" class="edge edgef" d="M162.0 136.0 L191.0 136.0" stroke="#00e5ff" stroke-width="1.5" marker-end="url(#arrC)" opacity="1.0"/>
+<text x="176.5" y="128.0" font-size="7.4" fill="#8b949e" text-anchor="middle">intent</text>
+<path id="f-e1" class="edge edgef" d="M344.0 136.0 L373.0 136.0" stroke="#00e5ff" stroke-width="1.5" marker-end="url(#arrC)" opacity="1.0"/>
+<text x="358.5" y="128.0" font-size="7.4" fill="#8b949e" text-anchor="middle">plan</text>
+<path id="f-e2" class="edge edgef" d="M526.0 136.0 L555.0 136.0" stroke="#00e5ff" stroke-width="1.5" marker-end="url(#arrC)" opacity="1.0"/>
+<text x="540.5" y="128.0" font-size="7.4" fill="#8b949e" text-anchor="middle">artifact</text>
+<path id="f-e3" class="edge edgef" d="M708.0 136.0 L737.0 136.0" stroke="#00e5ff" stroke-width="1.5" marker-end="url(#arrC)" opacity="1.0"/>
+<text x="722.5" y="128.0" font-size="7.4" fill="#8b949e" text-anchor="middle">verified</text>
+<circle class="pk" r="3.2" fill="#00e5ff" opacity="0"><animateMotion dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.012;0.197;1"><mpath href="#f-e0"/></animateMotion><animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.008;0.018;0.197;0.203;1"/></circle>
+<circle class="pk" r="3.2" fill="#00e5ff" opacity="0"><animateMotion dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.262;0.447;1"><mpath href="#f-e1"/></animateMotion><animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.258;0.268;0.447;0.453;1"/></circle>
+<circle class="pk" r="3.2" fill="#ffbd2e" opacity="0"><animateMotion dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.512;0.697;1"><mpath href="#f-e2"/></animateMotion><animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.508;0.518;0.697;0.703;1"/></circle>
+<circle class="pk" r="3.2" fill="#00ff88" opacity="0"><animateMotion dur="10.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.762;0.947;1"><mpath href="#f-e3"/></animateMotion><animate attributeName="opacity" dur="10.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.758;0.768;0.947;0.953;1"/></circle>
+<rect x="24.0" y="238.0" width="852.0" height="54.0" rx="9" fill="#161b22" stroke="#00e5ff" stroke-width="1.0" stroke-dasharray="4 4"/>
+<text x="36.0" y="258.0" font-size="9.5" fill="#00e5ff" font-weight="700" letter-spacing="0.9">WHAT RETURNS</text>
+<text x="36.0" y="275.0" font-size="8.6" fill="#d5e2ea">every shipped task writes a skill and a memory line, so the next plan starts from what was proven — the harness gets better at the parts it already did</text>
+<text x="24.0" y="312.0" font-size="8.2" fill="#8b949e" font-weight="700">live receipts</text>
+<text x="102.0" y="312.0" font-size="8.2" fill="#8b949e">2026-12-19 · c402 2.4.0 (127 TS + 72 Rust tests, CI on Linux/macOS/Windows) · xpequi.xyz 33 operations · /api/health healthy · 27 public repos</text>
+<text x="16.0" y="340.0" font-size="7.8" fill="#30363d">moving dot = the next hand-off · amber = the gate · dashes = in flight · static when reduced motion is on</text>
+</svg>

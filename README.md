@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://mcpvot.github.io"><img src="https://img.shields.io/badge/AI_ARCHITEK-00e5ff?style=for-the-badge&labelColor=0d1117" /></a>
   <a href="https://mcpvot.github.io"><img src="https://img.shields.io/badge/Agent_Swarm-24%2F7-00ff88?style=for-the-badge&labelColor=0d1117" /></a>
-  <a href="https://mcpvot.xyz"><img src="https://img.shields.io/badge/x402_Facilitator-FF6B35?style=for-the-badge&labelColor=0d1117" /></a>
+  <a href="https://github.com/MCPVOT/MCPVOTS"><img src="https://img.shields.io/badge/x402_Facilitator-FF6B35?style=for-the-badge&labelColor=0d1117" /></a>
 </p>
 
 <p align="center">
@@ -52,7 +52,7 @@
 
 > MCP tooling built on the latest Model Context Protocol spec (**2026-07-28**): **stateless servers over Streamable HTTP** — no session storage, horizontally scalable by default.
 
-- **Agent Swarm (production)** — a fleet of specialized harnesses under one orchestrator: Hermes as the architecture seat, DeepSeek as the fast lane, tiny worker harnesses for bounded tasks. Sub-agents (OpenCode · Cline · Codex) execute in parallel, one task per agent, isolated workspaces, every output verified before it counts.
+- **Agent Swarm (production)** — a fleet of specialized harnesses under one orchestrator: Hermes as the architecture seat, DeepSeek as the fast lane, tiny worker harnesses for bounded tasks. Sub-agents (OpenCode · Cline) and Hermes `delegate_task` workers execute in parallel, one task per agent, isolated workspaces, every output verified before it counts.
 - **Security automation lane** — secret-scanning, credential hygiene, spend monitoring, always-on
 - **Rust & CRM middleware** — axum API bridges: HMAC-signed webhooks, SSE fan-out, rate limiting, honest error models (never false success)
 - **x402 Protocol** — HTTP 402 payments for AI agents on Base mainnet, listed in the Coinbase ecosystem
@@ -70,7 +70,7 @@
 ### [Pequi](https://xpequi.xyz)
 AI-powered real-estate platform for Ibagué + Bogotá. Ley 820-compliant contracts, Wompi payments, 15 AI tools, multi-agent chat with DeepSeek V4 (GRPO roadmap), c402 monetization.
 
-`Next.js 16` `React 19` `TypeScript` `Prisma` `PostgreSQL` `Clerk` `DeepSeek V4`
+`Next.js 16` `React 19` `TypeScript` `Prisma` `PostgreSQL` `Self-hosted auth` `DeepSeek V4`
 
 </td>
 <td width="50%" valign="top">
@@ -85,7 +85,7 @@ Multi-model consensus SDK: specialist LLM outputs aggregated by a reward model i
 <tr>
 <td width="50%" valign="top">
 
-### [MCPVOTS](https://github.com/MCPVOT/MCPVOTS) · [Live](https://mcpvot.xyz)
+### [MCPVOTS](https://github.com/MCPVOT/MCPVOTS)
 On-chain x402 facilitator — "Stripe for AI agents." ERC-1155 with Chainlink VRF, USDC settlement, autonomous agent-to-agent payments. Coinbase-ecosystem listed.
 
 `Solidity` `Base` `Chainlink VRF` `ERC-1155` `USDC`
@@ -94,7 +94,7 @@ On-chain x402 facilitator — "Stripe for AI agents." ERC-1155 with Chainlink VR
 <td width="50%" valign="top">
 
 ### [xpequi-api](https://github.com/MCPVOT/xpequi-api)
-Colombia's first public real-estate data API: 18 endpoints, 276 barrios, c402 monetization, AVM valuation, live UVR/IPC, TS + Python SDKs, MCP server.
+Colombia's first public real-estate data API: 33 operations over 32 paths, 276 barrios, c402 monetization, AVM valuation, live UVR/IPC, TS + Python + Rust SDKs, MCP server.
 
 `REST API` `c402 Protocol` `Open Finance` `MCP Server`
 
@@ -147,10 +147,28 @@ Verify HMAC-SHA256 signatures from stdin with a constant-time compare. Single bi
 </td>
 <td width="50%" valign="top">
 
-### [Claude Agent MCP](https://github.com/MCPVOT/claude-agent-mcp)
-Personal AI agent with cross-platform MCP integration built on Claude.
+### [c402](https://github.com/MCPVOT/c402)
+Colombia's HTTP 402: agents and apps pay per call in COP over Wompi / PSE / Nequi / Daviplata — no wallet, no crypto, no card. Protocol 2.2 · package 2.4.0 · TS core + Rust core + Rust verifier · 127 TS + 72 Rust tests.
 
-`Python` `MCP Protocol` `Claude API`
+`TypeScript` `Rust` `HTTP 402` `Wompi` `HMAC receipts` `CI 3 OS`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [omarchy-zkagent](https://github.com/MCPVOT/omarchy-zkagent)
+Omarchy bar widget for `zkagent`: the last attestation verdict as a coloured ZK mark — cyan accepted, red rejected with the reason code, grey when stale. Reads one JSON file, starts no process, writes nothing.
+
+`QML` `Omarchy` `ZK attestation` `Desktop`
+
+</td>
+<td width="50%" valign="top">
+
+### [hermes-update-guard](https://github.com/MCPVOT/hermes-update-guard)
+Guardian orchestrator for safe Hermes Agent updates: preflight, WAL-safe backup, provider-drift tripwire, update, post-verify. One compiled Rust binary, tagged releases.
+
+`Rust` `Hermes` `CI` `Rollback` `Release`
 
 </td>
 </tr>
@@ -171,6 +189,10 @@ Self-improving AI agent framework by NousResearch: skill learning loop, persiste
 <img src="https://mcpvot.github.io/svg/swarm.svg" width="100%" alt="Agent Swarm Architecture" />
 
 *Not theory — live production infrastructure.*
+
+<p align="center"><img src="./assets/fleet-flow.svg" width="100%" alt="How a task moves through the fleet: 01 INTAKE (operator message, one Hermes seat) → 02 PLAN (read memory + skills, write the plan, pick the lane) → 03 PARALLEL (sub-agents, one task per agent, isolated workspaces, Cline + OpenCode) → 04 GATE (lint → typecheck → tests → build → live check; no self-report trusted) → 05 SHIP (commit as MCPVOT, docs updated, skill + memory line). What returns: every shipped task writes a skill and a memory line." /></p>
+
+Five stages, and one of them is a gate: a task enters through one seat, gets a plan written before any code, fans out to sub-agents that share nothing but the task, passes `lint → typecheck → tests → build → live check`, and only then ships — as a commit, a doc line, a skill and a memory line. The amber stage is the rule: **no self-report counts until it is verified**.
 
 <table>
 <tr><td width="33%" valign="top">
@@ -200,7 +222,7 @@ Reliability at the answer level: route the same question to a council of special
 |---|---|
 | [OpenCode](https://github.com/opencode-ai/opencode) | Fast coding agent, CLI-native — default builder |
 | [Cline](https://github.com/cline/cline) | Autonomous builds with MCP tool access |
-| [Codex](https://github.com/openai/codex) | Parallel fan-out — features, PR reviews, batch fixes |
+| Hermes `delegate_task` | Isolated sub-agents for reasoning-heavy or fan-out work — findings return to the orchestrator, which verifies them |
 
 ### Rust & CRM Middleware
 
@@ -244,7 +266,7 @@ Rust middleware (axum)
 | **Payments** | x402 Facilitator · c402 Protocol · Wompi · PSE / Nequi · Shopify |
 | **Blockchain** | Base · Ethereum · Solana · Chainlink VRF · ERC-1155 |
 | **Cloud / Infra** | DigitalOcean · Vercel · Docker · Kubernetes (AMD Instinct) · Nginx |
-| **Identity** | ENS (mcpvot.eth) · Basename · Farcaster · Clerk · IPFS |
+| **Identity** | ENS (mcpvot.eth) · Basename · Farcaster · IPFS · self-hosted auth |
 
 ---
 
@@ -274,7 +296,7 @@ Rust middleware (axum)
 <img src="https://mcpvot.github.io/svg/connect.svg" width="100%" alt="Connect" />
 
 <a href="https://mcpvot.github.io"><b>mcpvot.github.io</b></a> ·
-<a href="https://mcpvot.xyz"><b>x402 facilitator</b></a> ·
+<a href="https://github.com/MCPVOT/MCPVOTS"><b>x402 facilitator</b></a> ·
 <a href="https://xpequi.xyz"><b>xpequi.xyz</b></a> ·
 <a href="https://twitter.com/MCPVOT"><b>X @MCPVOT</b></a>
 
