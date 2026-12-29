@@ -15,12 +15,26 @@
 </p>
 
 <p align="center">
-  <b>Donate</b> — crypto, any amount: BTC · EVM (Ethereum / Base) · SOL
+  <b>Donate</b> — crypto, any amount · every donation is truly appreciated
 </p>
 
-| Bitcoin (SegWit) | Ethereum · Base · any EVM | Solana |
-|---|---|---|
-| `bc1qu688j6t8xmf9hwa2m7xrx7pr70lgyux47wfncp` | `0xCea03218784AD016E71c85BfBc3EB834d411b288` | `FAaKuT5s5GvZqTrfJAPyv86RReDgNqtpqZ2cwXButUCy` |
+<p align="center"><b>Bitcoin · SegWit (BTC)</b></p>
+
+```text
+bc1qu688j6t8xmf9hwa2m7xrx7pr70lgyux47wfncp
+```
+
+<p align="center"><b>Ethereum · Base · any EVM</b></p>
+
+```text
+0xCea03218784AD016E71c85BfBc3EB834d411b288
+```
+
+<p align="center"><b>Solana (SOL)</b></p>
+
+```text
+FAaKuT5s5GvZqTrfJAPyv86RReDgNqtpqZ2cwXButUCy
+```
 
 <p align="center">
   <img src="https://img.shields.io/badge/MCP-2026--07--28_Stateless-3178C6?style=flat-square&labelColor=0d1117" />
@@ -309,11 +323,26 @@ Rust middleware (axum)
 <a href="https://twitter.com/MCPVOT"><b>X @MCPVOT</b></a>
 
 <p align="center">
-  <b>Donate:</b>
-  BTC <code>bc1qu688j6t8xmf9hwa2m7xrx7pr70lgyux47wfncp</code> ·
-  EVM <code>0xCea03218784AD016E71c85BfBc3EB834d411b288</code> ·
-  SOL <code>FAaKuT5s5GvZqTrfJAPyv86RReDgNqtpqZ2cwXButUCy</code>
+  <b>Donate</b> — if this work is useful to you, every donation is truly appreciated. Thank you for supporting open MCP &amp; agent infrastructure.
 </p>
+
+<p align="center"><b>Bitcoin · SegWit (BTC)</b></p>
+
+```text
+bc1qu688j6t8xmf9hwa2m7xrx7pr70lgyux47wfncp
+```
+
+<p align="center"><b>Ethereum · Base · any EVM</b></p>
+
+```text
+0xCea03218784AD016E71c85BfBc3EB834d411b288
+```
+
+<p align="center"><b>Solana (SOL)</b></p>
+
+```text
+FAaKuT5s5GvZqTrfJAPyv86RReDgNqtpqZ2cwXButUCy
+```
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:0d1117,50:00ff88,100:00e5ff&height=70&section=footer" width="100%" />
