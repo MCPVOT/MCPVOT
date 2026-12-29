@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <b>Donate</b> — crypto, any amount · every donation is truly appreciated
+  <b>Donate</b>, crypto, any amount. Every donation is truly appreciated.
 </p>
 
 <p align="center"><b>Bitcoin · SegWit (BTC)</b></p>
@@ -68,18 +68,31 @@ FAaKuT5s5GvZqTrfJAPyv86RReDgNqtpqZ2cwXButUCy
 
 <img src="https://mcpvot.github.io/svg/about.svg" width="100%" alt="About — AI Architek" />
 
-**AI Architek** — I design and run autonomous multi-agent systems in production. Not one harness: a **fleet of them**. Each is a full runtime — Hermes agents, a DeepSeek harness, tiny focused worker harnesses — with its own memory, sessions, cron, and secrets. A **council of models** (each LLM an independent policy, aggregated by a reward model) returns one high-confidence answer, and **persistent cross-session memory** keeps design intent alive across every build.
+**AI Architek**: I design and run autonomous multi-agent systems in production. Not one harness: a **fleet** of them. Each agent is a full runtime with its own memory, sessions, cron and secrets, and they coordinate the way a small engineering team does: named sessions, file handoffs, turn leases and receipts.
 
-> The whole system runs as live agent infrastructure on **DigitalOcean**: Hermes agents with **600+ versioned skills** loaded on demand, workflow gates, and a council where models reason independently before reconciling. When the agents lack a capability, I build it — a new agent, a sub-agent, a custom skill, or an MCP plugin. That is the operating method.
+### How it thinks: four pillars, one ledger
 
-> MCP tooling built on the latest Model Context Protocol spec (**2026-07-28**): **stateless servers over Streamable HTTP** — no session storage, horizontally scalable by default.
+<img src="./assets/control-plane.svg" width="100%" alt="The control plane: Sentinel watches outside the models; Oracle is the shared truth layer; Architect Brain is the only writer of long-term memory; Orchestrator owns planning and owner gates; all four meet at one append-only control ledger. Below: council of models, named worker sessions, the owner gate and Mission Control." />
 
-- **Agent Swarm (production)** — a fleet of specialized harnesses under one orchestrator: Hermes as the architecture seat, DeepSeek as the fast lane, tiny worker harnesses for bounded tasks. Sub-agents (OpenCode · Cline) and Hermes `delegate_task` workers execute in parallel, one task per agent, isolated workspaces, every output verified before it counts.
-- **Security automation lane** — secret-scanning, credential hygiene, spend monitoring, always-on
-- **Rust & CRM middleware** — axum API bridges: HMAC-signed webhooks, SSE fan-out, rate limiting, honest error models (never false success)
-- **x402 Protocol** — HTTP 402 payments for AI agents on Base mainnet, listed in the Coinbase ecosystem
-- **c402 Protocol** — Colombia-first HTTP 402 monetization: Wompi checkout (PSE · Nequi · Daviplata), zero-crypto Redis settlement
-- **CRM & agency ops** — multi-tenant client portals, dashboards, GoHighLevel automation across 150+ markets
+| Pillar | What it does |
+|---|---|
+| **Sentinel** | watches from outside the models: health, spend, freezes, disk, secrets. Read-only, fail-closed. It writes status, never opinions. |
+| **Oracle** | the shared truth layer: one canonical graph, a registry, a validator and a client-safe projection. Not an agent, never schedules work. |
+| **Architect Brain** | the only writer of long-term memory: restates measured facts with citations and a verifier before they land in `MEMORY.md` / `USER.md`. |
+| **Orchestrator** | owns planning, priority and owner gates: claims pending decisions into one queue. Never deploys, sends or changes behaviour on its own. |
+
+- **Council of models**: the same hard question goes to several LLMs as independent policies; a reward model aggregates them and returns the single highest-confidence answer. No single model is trusted blindly.
+- **Session to session coordination**: a coordinator hands named sessions a task file inside their own worktree. A turn lease says who is busy, results land in files that end with a marker, and nothing counts until the coordinator checks the branch and the tests. Long work never depends on one chat context.
+- **Skills as infrastructure**: Hermes agents carry 600+ versioned skills loaded on demand, a memory line per shipped task, and a gate between plan and ship.
+- **Mission Control**: CRM dashboards, live ops views and flowgraphs drawn with Three.js / WebGL on top of the same receipts: owner queue, report library, one screen per live system.
+- **Security automation lane**: secret scanning, credential hygiene, spend monitoring, always on.
+
+> MCP tooling on the latest Model Context Protocol spec (**2026-07-28**): **stateless servers over Streamable HTTP**, no session storage, horizontally scalable by default.
+
+- **x402 Protocol**: HTTP 402 payments for AI agents on Base mainnet, listed in the Coinbase ecosystem.
+- **c402 Protocol**: Colombia-first HTTP 402 monetization: Wompi checkout (PSE · Nequi · Daviplata), zero-crypto Redis settlement.
+- **Rust & CRM middleware**: axum API bridges with HMAC-signed webhooks, SSE fan-out, rate limiting and honest error models (never false success).
+- **CRM & agency ops**: multi-tenant client portals, dashboards, GoHighLevel automation across 150+ markets.
 
 ---
 
@@ -238,13 +251,14 @@ Persistent memory + bounded recursive review of every change. 3-stage gate (`lin
 ### Council of Models
 Reliability at the answer level: route the same question to a council of specialist LLMs, treat each as an independent policy, aggregate with a reward model, return the single highest-confidence answer. No single model trusted blindly.
 
-### Sub-Agent Workers
+### Worker Sessions and Sub-Agents
 
 | Worker | Lane |
 |---|---|
-| [OpenCode](https://github.com/opencode-ai/opencode) | Fast coding agent, CLI-native — default builder |
-| [Cline](https://github.com/cline/cline) | Autonomous builds with MCP tool access |
-| Hermes `delegate_task` | Isolated sub-agents for reasoning-heavy or fan-out work — findings return to the orchestrator, which verifies them |
+| **Named worker sessions** | Persistent Hermes sessions in their own git worktrees. A coordinator hands them a file, a turn lease says they are busy, and results come back as files that end with a marker. |
+| [OpenCode](https://github.com/opencode-ai/opencode) | Fast coding agent, CLI-native. Default builder. |
+| [Cline](https://github.com/cline/cline) | Autonomous builds with MCP tool access. |
+| Hermes `delegate_task` | Isolated sub-agents for reasoning-heavy or fan-out work. Findings return to the orchestrator, which verifies them. |
 
 ### Rust & CRM Middleware
 
@@ -262,6 +276,7 @@ Rust middleware (axum)
 | Protocol | What it does |
 |---|---|
 | **MCP** (Model Context Protocol) | Tool access standard — built on the **2026-07-28 spec**: stateless servers over Streamable HTTP |
+| **Session relay** | Named sessions, file handoffs and turn leases: how a coordinator and its workers stay in sync without one giant context |
 | **A2A** (Agent-to-Agent) | WebSocket communication between autonomous agents, Redis-backed memory |
 | **x402 / c402** | Autonomous agent payments on Base (USDC) · Colombia-first HTTP 402 fiat rails |
 
@@ -271,8 +286,8 @@ Rust middleware (axum)
 
 | | |
 |---|---|
-| **Automation** | n8n Workflows · DeerFlow · VoltAgent · Cron Jobs · Message Queues · Autonomous Pipelines |
-| **DevOps** | GitHub Actions CI/CD · Vercel Cron · Health Checks · Sentry · Upstash Rate Limiting |
+| **Automation** | Cron ticks · event watchers · self-hosted runners · file handoffs · session leases · autonomous pipelines |
+| **DevOps** | GitHub Actions CI/CD · Vercel Cron · health checks · Sentry · Upstash rate limiting · host thermal guard |
 
 ---
 
@@ -283,8 +298,7 @@ Rust middleware (axum)
 | **Languages** | TypeScript · Python · **Go** · **Rust** · **PHP** · Solidity · SQL |
 | **Frontend** | Next.js 16 · React 19 · HTMX (server-driven UI) · Tailwind CSS · Three.js / R3F |
 | **Backend / DB** | **PostgreSQL** · **MySQL** · **MongoDB** · Prisma · Neon PostgreSQL · Supabase · Redis (Upstash) · Rust (axum) middleware |
-| **AI / Agents** | DeepSeek V4 · Claude · OpenRouter · Groq · Hermes Agent · Council of Models |
-| **ML / RL** | PPO · GRPO · RLVR · Reward-model aggregation |
+| **AI / Agents** | DeepSeek V4.1 · Claude · OpenRouter · Hermes Agent · council of models · session relay |
 | **Payments** | x402 Facilitator · c402 Protocol · Wompi · PSE / Nequi · Shopify |
 | **Blockchain** | Base · Ethereum · Solana · Chainlink VRF · ERC-1155 |
 | **Cloud / Infra** | DigitalOcean · Vercel · Docker · Kubernetes (AMD Instinct) · Nginx |
@@ -323,7 +337,9 @@ Rust middleware (axum)
 <a href="https://twitter.com/MCPVOT"><b>X @MCPVOT</b></a>
 
 <p align="center">
-  <b>Donate</b> — if this work is useful to you, every donation is truly appreciated. Thank you for supporting open MCP &amp; agent infrastructure.
+  <b>We really appreciate your donations.</b><br>
+  Everything goes toward model tokens and compute, and toward contributing to open source:<br>
+  the tools we use, the repos we patch, and the agent infrastructure we build in the open, together.
 </p>
 
 <p align="center"><b>Bitcoin · SegWit (BTC)</b></p>
